@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "DRAPORA",
+  "short_name": "DRAPORA",
+  "description": "3D Apparel Mockup Studio",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf0f3",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

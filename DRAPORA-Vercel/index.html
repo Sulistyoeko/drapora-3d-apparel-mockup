@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>DRAPORA — 3D Apparel Mockup Studio</title>
+<meta name="application-name" content="DRAPORA">
+<meta name="apple-mobile-web-app-title" content="DRAPORA">
+<meta name="description" content="DRAPORA — 3D Apparel Mockup Studio. Pilih model dan bahan kaos, unggah desain, lalu ekspor gambar, video, atau model 3D.">
+<meta property="og:title" content="DRAPORA — 3D Apparel Mockup Studio">
+<link rel="icon" href="./favicon.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./mark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="stylesheet" href="./app.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <picture class="brand">
+    <source media="(max-width: 780px)" srcset="./drapora-compact.svg">
+    <img alt="DRAPORA — 3D Apparel Mockup Studio" src="./drapora.svg" draggable="false">
+  </picture><i class="rule"></i>
+  <button data-a="projects" class="project" title="Kelola proyek"><span data-icon="Folder"></span><b id="projectName">Kaos 3D</b><span data-icon="ChevronDown"></span></button>
+  <div class="grow"></div>
+  <button class="icon" data-a="undo" title="Urungkan (Ctrl + Z)" disabled data-icon="Undo2"></button>
+  <button class="icon" data-a="redo" title="Ulangi (Ctrl + Shift + Z)" disabled data-icon="Redo2"></button>
+  <i class="rule"></i>
+  <button data-a="install" class="install" title="Pasang aplikasi"><span data-icon="MonitorDown"></span><span>Pasang aplikasi</span></button>
+  <button class="save secondary" data-a="save" title="Simpan proyek (Ctrl + S)"><span data-icon="Save"></span><span>Simpan</span></button>
+  <button class="primary" data-a="export" aria-label="Ekspor" title="Ekspor"><span data-icon="Download"></span><span>Ekspor</span></button>
+</header>
+<main id="stage">
+  <canvas id="bg"></canvas>
+  <canvas id="model" aria-label="Pratinjau 3D. Dalam mode Desain, seret gambar untuk memindahkan, sudut untuk memperbesar, atau titik putar untuk memutar gambar. Seret kain kosong untuk memutar kaos."></canvas>
+  <svg id="transform" aria-hidden="true" hidden></svg>
+  <div id="loading"><div class="loader"></div>Menyiapkan kaos 3D…</div>
+  <div class="viewport-ui">
+    <div class="views float" id="views">
+      <button data-v="front" aria-pressed="true">Depan</button><button data-v="back" aria-pressed="false">Belakang</button><button data-v="spin" aria-pressed="false"><span data-icon="Rotate3D"></span>360°</button>
+    </div>
+    <div class="playback float">
+      <button class="round primary" data-a="play" title="Putar 360° (Spasi)" data-icon="Play"></button>
+      <output id="elapsed">00:00</output>
+      <input type="range" aria-label="Posisi rotasi" id="time" min="0" max="6" step=".01" value="0">
+      <span class="duration">00:06</span>
+      <i class="rule"></i>
+      <button id="speed" data-a="speed" title="Kecepatan putar">1×</button>
+      <button data-a="loop" title="Ulangi rotasi" aria-pressed="false" data-icon="Repeat2"></button>
+    </div>
+  </div>
+  <nav aria-label="Alat mockup" class="float"></nav>
+  <aside class="float" id="panel" hidden></aside>
+  <button id="modelButton" class="float" data-a="models" aria-label="Pilih model kaos" aria-expanded="false" aria-controls="models" title="Pilih model kaos">
+    <span data-icon="Shirt"></span><b id="cutName">Boxy T-Shirt</b><span data-icon="ChevronDown"></span>
+  </button>
+  <section id="models" class="float" aria-label="Model kaos" hidden></section>
+  <div class="rightbar">
+    <button class="float icon" data-a="expand" data-icon="Maximize" title="Layar penuh (F)"></button>
+    <div class="zoom float">
+      <button class="icon" data-a="plus" title="Perbesar" data-icon="Plus"></button>
+      <button id="zoom" data-a="resetZoom" title="Atur ulang zoom">100%</button>
+      <button class="icon" data-a="minus" title="Perkecil" data-icon="Minus"></button>
+      <button class="icon" data-a="resetCamera" title="Atur ulang kamera" data-icon="Scan"></button>
+    </div>
+  </div>
+  <button class="help float" data-a="help" title="Panduan"><span data-icon="CircleHelp"></span><span>Panduan</span></button>
+  <section id="speedlist" class="float" hidden></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="upload" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+<input type="file" id="openProject" accept=".drapora,.boskaos,.json" hidden>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>DRAPORA</title>
+  <path fill="#2D56F5" fill-rule="evenodd" d="M23 11H71C101 11 123 34 123 62C123 93 98 117 65 117H23Q12.5 117 10.4 107L5 85ZM46.7 37.5 33.5 90.5H62C78 90.5 91.5 78.5 91.5 62.5C91.5 48 81 37.5 67.5 37.5Z"/>
+  <path fill="#142B99" d="M5 85 32.5 95.3Q34 95.9 35 97L55 117H23Q12.5 117 10.4 107Z"/>
+  <path fill="#759BFF" d="M5 85 48.5 117H23Q12.5 117 10.4 107Z"/>
+</svg>
